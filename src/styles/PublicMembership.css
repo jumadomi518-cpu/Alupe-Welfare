@@ -1,0 +1,483 @@
+
+.membershipPage {
+  min-height: 100vh;
+  background: #f8f9fc;
+  color: #202033;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.membershipHeader {
+  background: linear-gradient(120deg, #24134b, #51258b);
+  color: white;
+  padding: 25px max(5%, calc((100% - 1200px) / 2));
+  border-radius: 1rem;
+}
+
+.membershipHeaderTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.universityBrand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.universityLogo {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: white;
+  color: #51258b;
+  font-size: 20px;
+  font-weight: 800;
+  overflow: hidden;
+}
+
+.universityLogo img {
+ height: 100%;
+ width: 100%;
+ object-fit: contain;
+}
+
+.universityBrand h2 {
+  font-size: 16px;
+  margin: 0 0 5px;
+  font-weight: 800;
+}
+
+.universityBrand p {
+  font-size: 10px;
+  margin: 0;
+  letter-spacing: 1px;
+  color: #d9c9f6;
+}
+
+.membershipAdminBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #22c55e;
+  color: white;
+  text-decoration: none;
+  padding: 11px 17px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.membershipHero {
+  padding: 65px 0 45px;
+  max-width: 650px;
+}
+
+.membershipLabel {
+  color: #c4a5fd;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.membershipHero h1 {
+  font-size: clamp(30px, 5vw, 44px);
+  margin: 13px 0;
+  font-weight: 800;
+}
+
+.membershipHero p {
+  color: #e0d5f3;
+  line-height: 1.7;
+  font-size: 14px;
+  max-width: 500px;
+  margin: 0;
+}
+
+.membershipContainer {
+  max-width: 1200px;
+  padding: 0 20px;
+  margin: -10px auto 0;
+}
+
+.membershipStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.membershipStatCard {
+  background: white;
+  border: 1px solid #eceaf2;
+  border-radius: 14px;
+  padding: 23px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  box-shadow: 0 4px 15px rgba(25, 15, 50, 0.04);
+  min-width: 0;
+}
+
+.statIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex-shrink: 0;
+  border: 1px solid grey;
+}
+
+.statIcon.purple {
+  color: #7c3aed;
+}
+
+.statIcon.green {
+  color: #16a34a;
+}
+
+.membershipStatCard span {
+  display: block;
+  font-size: 12px;
+  color: #77758a;
+  margin-bottom: 7px;
+}
+
+.membershipStatCard h2 {
+  font-size: clamp(17px, 3vw, 25px);
+  margin: 0;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.membersSection {
+  background: white;
+  border: 1px solid #eceaf2;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(25, 15, 50, 0.03);
+}
+
+.membersSectionHeader {
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.membersSectionHeader h2 {
+  margin: 0 0 7px;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.membersSectionHeader p {
+  margin: 0;
+  font-size: 12px;
+  color: #858398;
+}
+
+.memberCount {
+  background: #f1ebff;
+  color: #7135c6;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.membershipSearch {
+  margin: 0 25px 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f8f8fb;
+  border: 1px solid #e9e8ef;
+  border-radius: 10px;
+  height: 48px;
+  color: #88869a;
+  padding-left: 6px;
+}
+
+.membershipSearch input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 1.1rem;
+  color: #252438;
+  min-width: 0;
+}
+
+.membershipSearch button {
+  background: transparent;
+  border: none;
+  color: #777;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.membershipSort {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin: 0 16px 16px 16px;
+  flex-wrap: wrap;
+}
+
+.membershipSort label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.membershipSort select {
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  background: #fff;
+  color: #333;
+  font-size: 1.1rem;
+  outline: none;
+  cursor: pointer;
+  min-width: 190px;
+}
+
+.membershipSort select:focus {
+  box-shadow: 0 0 0 3px grey;
+}
+
+.membersTableHeader,
+.memberRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px;
+}
+
+.membersTableHeader {
+  background: #faf9fc;
+  border-top: 1px solid #f0eef4;
+  border-bottom: 1px solid #f0eef4;
+  color: #88869a;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 16px;
+}
+
+.membersTableHeader span:last-child {
+  text-align: right;
+}
+
+.memberRow {
+  min-height: 70px;
+  border-bottom: 1px solid #f0eff4;
+  padding: 0 16px 0 16px;
+}
+
+.memberIdentity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.memberAvatar {
+  width: 39px;
+  height: 39px;
+  background: maroon;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.memberIdentity h3 {
+  font-size: 13px;
+  margin: 0 0 5px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.memberIdentity span {
+  font-size: 10px;
+  color: #9694a5;
+}
+
+.memberContribution {
+  color: #168747;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.membersSentinel {
+  min-height: 45px;
+  display: grid;
+  place-items: center;
+  color: #89879b;
+  font-size: 12px;
+  padding: 10px;
+}
+
+.membersSentinel span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.membershipLoading,
+.membershipEmpty {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  color: #89879b;
+  font-size: 13px;
+}
+
+.membershipLoading i {
+  font-size: 23px;
+  color: #7135c6;
+}
+
+.membershipEmpty i {
+  font-size: 30px;
+  color: #b7a4d7;
+}
+
+.membershipEmpty button {
+  border: none;
+  padding: 10px 17px;
+  border-radius: 8px;
+  background: #7135c6;
+  color: white;
+  cursor: pointer;
+}
+
+.membershipFooter {
+  text-align: center;
+  padding: 35px 10px;
+  color: #858398;
+  font-size: 11px;
+}
+
+.membershipFooter p {
+  margin: 0 0 7px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .membershipHeader {
+    padding: 20px;
+  }
+
+  .membershipHero {
+    padding: 45px 0 40px;
+  }
+
+  .membershipContainer {
+    padding: 0 12px;
+  }
+
+  .membershipStats {
+    gap: 10px;
+  }
+
+  .membershipStatCard {
+    padding: 15px 11px;
+    gap: 9px;
+  }
+
+  .statIcon {
+    width: 35px;
+    height: 35px;
+    font-size: 15px;
+  }
+
+  .membershipStatCard span {
+    font-size: 10px;
+  }
+
+  .membershipStatCard h2 {
+    font-size: 16px;
+  }
+
+  .membersSectionHeader {
+    padding: 18px 15px;
+  }
+
+  .membersSectionHeader h2 {
+    font-size: 16px;
+  }
+
+  .memberCount {
+    font-size: 9px;
+    padding: 7px;
+  }
+
+  .membershipSearch {
+    margin: 0 15px 18px;
+  }
+
+  .membersTableHeader,
+  .memberRow {
+    padding: 14px 12px;
+    gap: 8px;
+  }
+
+  .membersTableHeader {
+    font-size: 9px;
+  }
+
+  .memberIdentity {
+    gap: 8px;
+  }
+
+  .memberAvatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  .memberIdentity h3,
+  .memberContribution {
+    font-size: 11px;
+  }
+
+  .memberIdentity span {
+    font-size: 9px;
+  }
+
+  .membershipAdminBtn {
+    padding: 10px;
+    font-size: 11px;
+  }
+
+  .universityBrand h2 {
+    font-size: 13px;
+  }
+
+  .universityBrand p {
+    font-size: 8px;
+  }
+}
+
