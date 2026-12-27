@@ -1,4 +1,10 @@
 
+* {
+ padding: 0;
+ margin: 0;
+}
+
+
 .membershipPage {
   min-height: 100vh;
   background: #f8f9fc;
@@ -10,7 +16,8 @@
   background: linear-gradient(120deg, #24134b, #51258b);
   color: white;
   padding: 25px max(5%, calc((100% - 1200px) / 2));
-  border-radius: 1rem;
+  border-bottom-left-radius: 1rem;
+  border-bottom-right-radius: 1rem;
 }
 
 .membershipHeaderTop {
@@ -265,7 +272,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 5px;
+  gap: 3px;
 }
 
 .membersTableHeader {
@@ -286,6 +293,7 @@
   min-height: 70px;
   border-bottom: 1px solid #f0eff4;
   padding: 0 16px 0 16px;
+  font-size: 1.1rem;
 }
 
 .memberIdentity {
@@ -309,20 +317,21 @@
 }
 
 .memberIdentity h3 {
-  font-size: 13px;
-  margin: 0 0 5px;
+  font-size: 1.1rem;
   font-weight: 700;
   overflow-wrap: anywhere;
+  margin: 0;
 }
 
 .memberIdentity span {
-  font-size: 10px;
+  font-size: 0.7rem;
   color: #9694a5;
+  margin-bottom: 12px;
 }
 
 .memberContribution {
   color: #168747;
-  font-size: 13px;
+  font-size: 1.1rem;
   font-weight: 800;
   white-space: nowrap;
   text-align: right;
