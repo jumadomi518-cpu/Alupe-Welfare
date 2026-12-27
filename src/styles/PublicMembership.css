@@ -395,7 +395,7 @@
   font-weight: 700;
 }
 
-@media (max-width: 600px) {
+/*@media (max-width: 600px) {
   .membershipHeader {
     padding: 20px;
   }
@@ -488,5 +488,5 @@
   .universityBrand p {
     font-size: 8px;
   }
-}
+}*/
 
