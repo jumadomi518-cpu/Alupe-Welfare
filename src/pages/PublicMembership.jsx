@@ -35,38 +35,43 @@ export default function PublicMembership() {
 
   // Check CampusZone authentication and admin authorization
   useEffect(() => {
-    let mounted = true;
-
-    const checkUser = async (session) => {
-      if (!mounted) return;
-
-      setIsAdmin(
-        session?.user?.app_metadata?.membership_admin === true
-      );
-
+  const checkAdmin = async (session) => {
+    if (!session?.user) {
+      setIsAdmin(false);
       setSessionChecked(true);
-    };
+      return;
+    }
 
-    supabase.auth.getSession().then(({ data, error }) => {
-      if (error) {
-        setSessionChecked(true);
-        return;
-      }
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("user_id", session.user.id)
+      .single();
 
-      checkUser(data.session);
-    });
+    if (error) {
+      console.error(error);
+      setIsAdmin(false);
+    } else {
+      setIsAdmin(
+        ["admin", "welfare-admin"].includes(data?.role)
+      );
+    }
 
-    const {
-      data: { subscription }
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      checkUser(session);
-    });
+    setSessionChecked(true);
+  };
 
-    return () => {
-      mounted = false;
-      subscription.unsubscribe();
-    };
-  }, []);
+  supabase.auth.getSession().then(({ data }) => {
+    checkAdmin(data.session);
+  });
+
+  const {
+    data: { subscription }
+  } = supabase.auth.onAuthStateChange((_event, session) => {
+    checkAdmin(session);
+  });
+
+  return () => subscription.unsubscribe();
+}, []);
 
   // Fetch dashboard statistics
   const fetchStatistics = useCallback(async () => {
