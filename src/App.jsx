@@ -2,6 +2,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import PublicMembership from "./pages/PublicMembership.jsx";
+import ActiveMembershipAdmin from "./pages/ActiveMembershipAdmin.jsx";
 
 function App() {
   return (
@@ -18,9 +19,10 @@ function App() {
         />
 
         <Route
-          path="*"
-          element={<Navigate to="/" replace />}
+          path="/active-membership-admin"
+          element={<ActiveMembershipAdmin />}
         />
+
       </Routes>
     </BrowserRouter>
   );

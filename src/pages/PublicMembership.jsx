@@ -241,9 +241,9 @@ export default function PublicMembership() {
             </div>
           </div>
 
-          {sessionChecked && isAdmin && (
+          {true && (
             <a
-              href="/active-membership/admin"
+              href="/active-membership-admin"
               className="membershipAdminBtn"
             >
               <i className="fa-solid fa-user-shield"></i>

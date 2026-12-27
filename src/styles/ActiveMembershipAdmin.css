@@ -1,0 +1,412 @@
+
+ * {
+  padding: 0;
+ }
+
+
+/* =====================================
+   ADMIN ADD MEMBERS
+===================================== */
+
+.adminAddSection {
+  background: white;
+  border: 1px solid #eceaf2;
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 15px rgba(25,15,50,0.03);
+}
+
+.adminSectionTitle {
+  margin-bottom: 20px;
+}
+
+.adminSectionTitle h2 {
+  font-size: 19px;
+  font-weight: 800;
+  color: #202033;
+  margin-bottom: 7px;
+}
+
+.adminSectionTitle h2 i {
+  color: #7c3aed;
+  margin-right: 8px;
+}
+
+.adminSectionTitle p {
+  font-size: 12px;
+  color: #858398;
+}
+
+.adminNewMemberRow {
+  display: grid;
+  grid-template-columns: minmax(0,1.5fr) minmax(0,1fr) 42px;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.adminNewMemberRow input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #e9e8ef;
+  border-radius: 9px;
+  background: #f8f8fb;
+  color: #252438;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.adminNewMemberRow input:focus {
+  background: white;
+  box-shadow: 0 0 0 3px grey;
+}
+
+.adminRemoveRow {
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  background: #fff1f2;
+  color: #dc2626;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.adminRemoveRow:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.adminAddControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.adminAnotherBtn,
+.adminAddControls button[type="submit"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 17px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.adminAnotherBtn {
+  background: #fff;
+  color: purple;
+  border: 1px solid purple;
+}
+
+.adminAddControls button[type="submit"] {
+  background: maroon;
+  color: white;
+  border: none;
+}
+
+/* =====================================
+   ADMIN BULK ACTIONS
+===================================== */
+
+.adminBulkActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px 20px;
+  margin: 0 16px 18px;
+  border: 1px solid #eceaf2;
+  border-radius: 10px;
+  background: #faf9fd;
+}
+
+.adminSelectAll {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #555;
+  cursor: pointer;
+}
+
+.adminSelectAll input,
+.adminCheckColumn input {
+  width: 17px;
+  height: 17px;
+  accent-color: #7c3aed;
+  cursor: pointer;
+}
+
+.adminActionButtons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.adminDeleteBtn,
+.adminSaveBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.adminDeleteBtn {
+  background: #fff1f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.adminSaveBtn {
+  background: purple;
+  color: white;
+  border: 1px solid #7c3aed;
+}
+
+.adminDeleteBtn:hover:not(:disabled) {
+  background: #fee2e2;
+}
+
+.adminSaveBtn:hover:not(:disabled) {
+  background: #51258b;
+}
+
+.adminDeleteBtn:disabled,
+.adminSaveBtn:disabled,
+.adminAddControls button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   NOTIFICATIONS
+===================================== */
+
+.adminNotice,
+.adminError {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  margin: 12px 20px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.adminNotice {
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.adminError {
+  background: #fff1f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+/* =====================================
+   EDITABLE TABLE
+===================================== */
+
+.adminTableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-top: 1px solid #eceaf2;
+}
+
+.adminMembersTable {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+  background: white;
+}
+
+.adminMembersTable thead {
+  background: #f8f6fc;
+}
+
+.adminMembersTable th {
+  padding: 17px 13px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  color: #77718a;
+  white-space: nowrap;
+}
+
+.adminMembersTable td {
+  padding: 10px 13px;
+  border-top: 1px solid #f0eef4;
+}
+
+.adminMembersTable tbody tr:hover {
+  background: #faf9fd;
+}
+
+.adminMembersTable tbody tr.adminEditedRow {
+  background: #f8f3ff;
+}
+
+.adminCheckColumn {
+  width: 50px;
+  text-align: center !important;
+}
+
+.adminRowNumber {
+  color: #858398;
+  font-size: 12px;
+}
+
+.adminTableInput {
+  width: 100%;
+  min-width: 100px;
+  padding: 11px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  color: #252438;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.adminTableInput:hover {
+  border-color: #e9e8ef;
+  background: white;
+}
+
+.adminTableInput:focus {
+  background: white;
+  box-shadow: 0 0 0 3px grey;
+}
+
+.adminAmountInput {
+  max-width: 180px;
+}
+
+.adminTableMessage {
+  padding: 35px !important;
+  text-align: center;
+  color: #858398;
+  font-size: 13px;
+}
+
+.adminTableMessage i {
+  color: #7c3aed;
+  margin-right: 10px;
+}
+
+/* =====================================
+   ACCESS CONTROL
+===================================== */
+
+.adminMessage {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 15px;
+  padding: 25px;
+  color: #574b6e;
+}
+
+.adminMessage > i {
+  font-size: 35px;
+  color: #7c3aed;
+}
+
+.adminMessage h2 {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.adminMessage p {
+  color: #858398;
+  font-size: 13px;
+}
+
+.adminMessage a {
+  background: #7c3aed;
+  color: white;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media(max-width:650px) {
+
+  .adminAddSection {
+    padding: 18px;
+  }
+
+  .adminNewMemberRow {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr) 35px;
+    gap: 6px;
+  }
+
+  .adminNewMemberRow input {
+    padding: 11px 7px;
+    font-size: 11px;
+  }
+
+  .adminAddControls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .adminAddControls button {
+    width: 100%;
+  }
+
+  .adminBulkActions {
+    margin-left: 12px;
+    margin-right: 12px;
+    padding: 13px;
+  }
+
+  .adminActionButtons {
+    width: 100%;
+  }
+
+  .adminActionButtons button {
+    flex: 1;
+    padding: 11px 7px;
+    font-size: 10px;
+  }
+
+  .adminMembersTable {
+    min-width: 600px;
+  }
+}
+
