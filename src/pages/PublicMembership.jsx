@@ -241,7 +241,7 @@ export default function PublicMembership() {
             </div>
           </div>
 
-          {true && (
+          {isAdmin && sessionChecked && (
             <a
               href="/active-membership-admin"
               className="membershipAdminBtn"
