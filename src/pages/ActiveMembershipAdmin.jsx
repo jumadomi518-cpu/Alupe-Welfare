@@ -1,4 +1,5 @@
 
+import * as XLSX from "xlsx";
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import supabase from "../supabaseClient.js";
@@ -38,6 +39,21 @@ export default function ActiveMembershipAdmin() {
   const [hasMore, setHasMore] = useState(true);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+
+
+  
+const [excelColumns, setExcelColumns] = useState([]);
+const [excelRows, setExcelRows] = useState([]);
+const [excelFileName, setExcelFileName] = useState("");
+
+const [nameColumn, setNameColumn] = useState("0");
+const [contributionColumn, setContributionColumn] = useState("");
+
+const [importingExcel, setImportingExcel] = useState(false);
+const [importProgress, setImportProgress] = useState(0);
+const [importMessage, setImportMessage] = useState("");
+
+
 
   const sentinelRef = useRef(null);
   const offsetRef = useRef(0);
@@ -502,6 +518,228 @@ export default function ActiveMembershipAdmin() {
     );
   }
 
+
+
+// READ EXCEL FILE
+const handleExcelUpload = async (e) => {
+  const file = e.target.files?.[0];
+
+  if (!file) return;
+
+  setError("");
+  setNotice("");
+  setImportMessage("");
+  setExcelRows([]);
+  setExcelColumns([]);
+
+  try {
+    const buffer = await file.arrayBuffer();
+
+    const workbook = XLSX.read(buffer, {
+      type: "array"
+    });
+
+    const sheet = workbook.Sheets[workbook.SheetNames[0]];
+
+    if (!sheet) {
+      throw new Error("No worksheet found in this Excel file.");
+    }
+
+    const data = XLSX.utils.sheet_to_json(sheet, {
+      header: 1,
+      defval: "",
+      raw: false
+    });
+
+    if (!data.length || !data[0].length) {
+      throw new Error("The Excel file contains no column headers.");
+    }
+
+    // EXTRACT EXCEL HEADERS
+    const headers = data[0].map((header, index) => ({
+      index,
+      label: String(header || "").trim() ||
+        `Unnamed Column ${index + 1}`
+    }));
+
+    // EXTRACT ALL DATA ROWS
+    const rows = data
+      .slice(1)
+      .filter(row =>
+        row.some(value => String(value ?? "").trim() !== "")
+      );
+
+    if (!rows.length) {
+      throw new Error("No member records found below the headers.");
+    }
+
+    setExcelColumns(headers);
+    setExcelRows(rows);
+    setExcelFileName(file.name);
+
+    // DEFAULT COLUMN MAPPING
+    setNameColumn("0");
+    setContributionColumn(
+      headers.length > 1 ? "1" : ""
+    );
+
+    setImportMessage(
+      `${rows.length.toLocaleString()} records detected successfully.`
+    );
+
+  } catch (err) {
+    console.error("Excel processing:", err);
+    setError(err.message || "Unable to read Excel file.");
+  }
+
+  // Allow uploading the same file again
+  e.target.value = "";
+};
+
+
+// PROCESS ALL EXCEL RECORDS
+const importExcelRecords = async () => {
+
+  if (importingExcel) return;
+
+  if (!excelRows.length || !excelColumns.length) {
+    setError("Upload an Excel file first.");
+    return;
+  }
+
+  if (
+    nameColumn === "" ||
+    contributionColumn === "" ||
+    nameColumn === contributionColumn
+  ) {
+    setError("Select different columns for member name and contribution.");
+    return;
+  }
+
+  // CONVERT EXCEL ROWS INTO DATABASE RECORDS
+  const records = excelRows.map((row, index) => {
+
+    const name = String(
+      row[Number(nameColumn)] ?? ""
+    ).trim();
+
+    const rawAmount = String(
+      row[Number(contributionColumn)] ?? ""
+    ).trim();
+
+    // Remove currency symbols and thousands separators
+    const cleanedAmount = rawAmount.replace(
+      /[^\d.-]/g,
+      ""
+    );
+
+    const amount = cleanedAmount === ""
+      ? 0
+      : Number(cleanedAmount);
+
+    return {
+      full_name: name,
+      total_contributed: amount,
+      excelRow: index + 2
+    };
+  });
+
+  // VALIDATE EVERY RECORD BEFORE INSERTING ANY
+  const invalidRecords = records.filter(member =>
+    !member.full_name ||
+    !Number.isFinite(member.total_contributed) ||
+    member.total_contributed < 0
+  );
+
+  if (invalidRecords.length) {
+    setError(
+      `${invalidRecords.length} invalid records found. ` +
+      `Check the selected columns and Excel data. ` +
+      `First invalid Excel row: ${invalidRecords[0].excelRow}.`
+    );
+    return;
+  }
+
+  const databaseRecords = records.map(
+    ({ excelRow, ...member }) => member
+  );
+
+  setImportingExcel(true);
+  setImportProgress(0);
+  setError("");
+  setNotice("");
+
+  const BATCH_SIZE = 500;
+  let imported = 0;
+
+  try {
+
+    // INSERT ALL RECORDS IN BATCHES
+    for (
+      let i = 0;
+      i < databaseRecords.length;
+      i += BATCH_SIZE
+    ) {
+
+      const batch = databaseRecords.slice(
+        i,
+        i + BATCH_SIZE
+      );
+
+      const { error } = await supabase
+        .from("active_members")
+        .insert(batch);
+
+      if (error) throw error;
+
+      imported += batch.length;
+
+      setImportProgress(
+        Math.round(
+          (imported / databaseRecords.length) * 100
+        )
+      );
+
+      setImportMessage(
+        `Imported ${imported.toLocaleString()} of ` +
+        `${databaseRecords.length.toLocaleString()} records`
+      );
+    }
+
+    setNotice(
+      `${imported.toLocaleString()} members imported successfully.`
+    );
+
+    setExcelRows([]);
+    setExcelColumns([]);
+    setExcelFileName("");
+    setNameColumn("0");
+    setContributionColumn("");
+
+    requestRef.current++;
+    busyRef.current = false;
+
+    await loadMembers(true);
+    await fetchStatistics();
+
+  } catch (err) {
+
+    console.error("Excel import:", err);
+
+    setError(
+      `Import stopped after ${imported.toLocaleString()} records. ` +
+      `${imported > 0
+        ? "Some records were already saved. Do not re-upload the entire file without checking for duplicates."
+        : (err.message || "Unable to import records.")}`
+    );
+
+  } finally {
+    setImportingExcel(false);
+  }
+};
+
+
+
   return (
     <main className="membershipPage">
 
@@ -559,6 +797,282 @@ export default function ActiveMembershipAdmin() {
           </div>
 
         </div>
+
+
+{/* EXCEL BULK IMPORT */}
+<section className="adminAddSection excelImportSection">
+
+  <div className="adminSectionTitle">
+    <h2>
+      <i className="fa-solid fa-file-excel"></i>
+      Import Members from Excel
+    </h2>
+
+    <p>
+      Upload an Excel register and match its columns
+      to the membership database.
+    </p>
+  </div>
+
+  {/* FILE UPLOAD */}
+  <div className="excelUploadArea">
+
+    <label className="excelUploadLabel">
+
+      <i className="fa-solid fa-cloud-arrow-up"></i>
+
+      <strong>Choose Excel File</strong>
+
+      <span>
+        Supported formats: .xlsx and .xls
+      </span>
+
+      <input
+        type="file"
+        accept=".xlsx,.xls"
+        onChange={handleExcelUpload}
+        disabled={importingExcel}
+        hidden
+      />
+
+    </label>
+
+    {excelFileName && (
+      <div className="excelFileInfo">
+
+        <i className="fa-solid fa-file-excel"></i>
+
+        <div>
+          <strong>{excelFileName}</strong>
+          <span>
+            {excelRows.length.toLocaleString()} records detected
+          </span>
+        </div>
+
+      </div>
+    )}
+
+  </div>
+
+
+  {/* COLUMN MAPPING */}
+  {excelColumns.length > 0 && (
+
+    <div className="excelMappingSection">
+
+      <h3>
+        <i className="fa-solid fa-table-columns"></i>
+        Match Excel Columns
+      </h3>
+
+      <p>
+        Select the Excel column containing each required
+        membership field.
+      </p>
+
+      <div className="excelMappingGrid">
+
+        {/* MEMBER NAME */}
+        <div className="excelMappingField">
+
+          <label>Member Full Name</label>
+
+          <select
+            value={nameColumn}
+            onChange={e => setNameColumn(e.target.value)}
+            disabled={importingExcel}
+          >
+
+            {excelColumns.map(column => (
+              <option
+                key={column.index}
+                value={String(column.index)}
+              >
+                Column {column.index + 1} — {column.label}
+              </option>
+            ))}
+
+          </select>
+
+        </div>
+
+
+        {/* CONTRIBUTION */}
+        <div className="excelMappingField">
+
+          <label>Total Contributed (KSh)</label>
+
+          <select
+            value={contributionColumn}
+            onChange={e =>
+              setContributionColumn(e.target.value)
+            }
+            disabled={importingExcel}
+          >
+
+            <option value="">
+              Select Excel column
+            </option>
+
+            {excelColumns.map(column => (
+              <option
+                key={column.index}
+                value={String(column.index)}
+              >
+                Column {column.index + 1} — {column.label}
+              </option>
+            ))}
+
+          </select>
+
+        </div>
+
+      </div>
+
+
+      {/* AVAILABLE EXCEL HEADERS */}
+      <div className="excelHeaders">
+
+        <h4>Detected Excel Headers</h4>
+
+        <div className="excelHeaderList">
+
+          {excelColumns.map(column => (
+            <div key={column.index} className="excelHeaderItem">
+
+              <span>
+                Column {column.index + 1}
+              </span>
+
+              <strong>{column.label}</strong>
+
+            </div>
+          ))}
+
+        </div>
+
+      </div>
+
+
+      {/* RECORD PREVIEW */}
+      <div className="excelPreview">
+
+        <h3>
+          <i className="fa-solid fa-eye"></i>
+          Import Preview
+        </h3>
+
+        <p>
+          Showing the first {Math.min(5, excelRows.length)}
+          {" "}of {excelRows.length.toLocaleString()} records.
+        </p>
+
+        <div className="adminTableWrapper">
+
+          <table className="adminMembersTable">
+
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>MEMBER NAME</th>
+                <th>TOTAL CONTRIBUTED (KSH)</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              {excelRows.slice(0, 5).map((row, index) => (
+
+                <tr key={index}>
+
+                  <td>{index + 1}</td>
+
+                  <td>
+                    {String(
+                      row[Number(nameColumn)] ?? ""
+                    )}
+                  </td>
+
+                  <td>
+                    {String(
+                      row[Number(contributionColumn)] ?? ""
+                    )}
+                  </td>
+
+                </tr>
+
+              ))}
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+
+      {/* IMPORT PROGRESS */}
+      {importingExcel && (
+
+        <div className="excelProgress">
+
+          <div className="excelProgressText">
+            <span>Importing records...</span>
+            <strong>{importProgress}%</strong>
+          </div>
+
+          <div className="excelProgressTrack">
+
+            <div
+              className="excelProgressBar"
+              style={{ width: `${importProgress}%` }}
+            />
+
+          </div>
+
+          <p>{importMessage}</p>
+
+        </div>
+
+      )}
+
+
+      {!importingExcel && importMessage && (
+        <p className="excelImportMessage">
+          {importMessage}
+        </p>
+      )}
+
+
+      {/* IMPORT BUTTON */}
+      <button
+        type="button"
+        className="excelImportBtn"
+        onClick={importExcelRecords}
+        disabled={
+          importingExcel ||
+          !excelRows.length ||
+          nameColumn === "" ||
+          contributionColumn === "" ||
+          nameColumn === contributionColumn
+        }
+      >
+
+        <i className="fa-solid fa-file-import"></i>
+
+        {importingExcel
+          ? "Importing Records..."
+          : `Import All ${excelRows.length.toLocaleString()} Records`}
+
+      </button>
+
+    </div>
+
+  )}
+
+</section>
+
 
         {/* ADD MULTIPLE MEMBERS */}
         <section className="adminAddSection">
